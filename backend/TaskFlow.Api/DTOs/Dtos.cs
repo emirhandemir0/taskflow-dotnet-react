@@ -28,6 +28,15 @@ public record ProjectResponse(
     int TaskCount
 );
 
+public record ProjectStatsResponse(
+    int ProjectId,
+    int TotalTasks,
+    int TodoCount,
+    int InProgressCount,
+    int DoneCount,
+    double CompletionRate
+);
+
 public record CreateTaskRequest(
     [Required, MinLength(2), MaxLength(160)] string Title,
     [MaxLength(1000)] string? Description,

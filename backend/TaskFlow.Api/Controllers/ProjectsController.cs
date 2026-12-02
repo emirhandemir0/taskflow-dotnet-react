@@ -33,6 +33,13 @@ public class ProjectsController : ControllerBase
         return CreatedAtAction(nameof(GetAll), new { id = created.Id }, created);
     }
 
+    [HttpGet("{id:int}/stats")]
+    public async Task<ActionResult<ProjectStatsResponse>> GetStats(int id)
+    {
+        var stats = await _tasks.GetProjectStatsAsync(CurrentUserId, id);
+        return stats is null ? NotFound() : Ok(stats);
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

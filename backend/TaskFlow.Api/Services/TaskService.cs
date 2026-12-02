@@ -136,6 +136,25 @@ public class TaskService
         return true;
     }
 
+    public async Task<ProjectStatsResponse?> GetProjectStatsAsync(int userId, int projectId)
+    {
+        bool ownsProject = await _db.Projects.AnyAsync(p => p.Id == projectId && p.UserId == userId);
+        if (!ownsProject) return null;
+
+        var statuses = await _db.Tasks
+            .Where(t => t.ProjectId == projectId)
+            .Select(t => t.Status)
+            .ToListAsync();
+
+        int total = statuses.Count;
+        int todo = statuses.Count(s => s == TaskStatus.Todo);
+        int inProgress = statuses.Count(s => s == TaskStatus.InProgress);
+        int done = statuses.Count(s => s == TaskStatus.Done);
+        double rate = total == 0 ? 0.0 : Math.Round((done / (double)total) * 100.0, 1);
+
+        return new ProjectStatsResponse(projectId, total, todo, inProgress, done, rate);
+    }
+
     private static TaskResponse ToResponse(TaskItem t) => new(
         t.Id,
         t.ProjectId,

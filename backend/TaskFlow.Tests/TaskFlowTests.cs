@@ -93,4 +93,24 @@ public class TaskFlowTests : IDisposable
         Assert.True(await _service.DeleteTaskAsync(owner.Id, task.Id));
         Assert.True(await _service.DeleteProjectAsync(owner.Id, project.Id));
     }
+
+    [Fact]
+    public async Task TaskService_ComputesProjectStatsCorrectly()
+    {
+        var user = new User { FullName = "Stats User", Email = "stats@test.local", PasswordHash = "x" };
+        _db.Users.Add(user);
+        await _db.SaveChangesAsync();
+
+        var project = await _service.CreateProjectAsync(user.Id, new CreateProjectRequest("Stats Project", "Metrics"));
+        var t1 = await _service.CreateTaskAsync(user.Id, project.Id, new CreateTaskRequest("T1", "", "Low"));
+        var t2 = await _service.CreateTaskAsync(user.Id, project.Id, new CreateTaskRequest("T2", "", "High"));
+        await _service.UpdateTaskAsync(user.Id, t1!.Id, new UpdateTaskRequest(null, null, "Done", null));
+
+        var stats = await _service.GetProjectStatsAsync(user.Id, project.Id);
+        Assert.NotNull(stats);
+        Assert.Equal(2, stats.TotalTasks);
+        Assert.Equal(1, stats.TodoCount);
+        Assert.Equal(1, stats.DoneCount);
+        Assert.Equal(50.0, stats.CompletionRate);
+    }
 }
