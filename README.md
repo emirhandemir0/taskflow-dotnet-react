@@ -1,5 +1,7 @@
 # TaskFlow — ASP.NET Core & React Kanban Görev Yönetimi
 
+[![CI](https://github.com/emirhandemir0/taskflow-dotnet-react/actions/workflows/ci.yml/badge.svg)](https://github.com/emirhandemir0/taskflow-dotnet-react/actions/workflows/ci.yml)
+
 Kullanıcı bazlı proje ve Kanban görev yönetimi sunan uçtan uca **ASP.NET Core (.NET 10) Web API + React (Vite)** uygulaması.
 
 > **Özellikler:** PBKDF2 parola özetleme, JWT Bearer kimlik doğrulama, EF Core SQLite kalıcılığı, kullanıcı sahiplik kontrolü, OpenAPI şeması (`/openapi/v1.json`), xUnit birim/entegrasyon testleri ve 3 sütunlu Kanban arayüzü (`Yapılacak` · `Devam Ediyor` · `Tamamlandı`).
